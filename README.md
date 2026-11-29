@@ -72,8 +72,8 @@ Content-Length: 1238   (распакованный размер 3500 байт)
 
 - вектор — GET-параметр snippet;
 - payload — <script>alert("XSS")</script> (в URL-encoded виде);
-- точка отражения — HTML-тело ответа 200 OK на /snippets.gtl, секция «All snippets», <div id='0'>;
-- сопутствующие маркеры — редирект 302, x-xss-protection: 0
+- точка отражения — HTML-тело ответа 200 OK на /snippets.gtl, секция «All snippets», `<div id='0'>`;
+- сопутствующие маркеры — редирект 302, x-xss-protection: 0.
 
 Данную фильтрацию можно легко обойти с помощью вложенного тега, например: ```<img src="nopath.png" onerror="alert('XSS') ">```.
 
